@@ -1,0 +1,125 @@
+name: Unified Cross-Platform Build & Deploy (Web, iOS, Android)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_stores:
+        description: 'Submit native binaries to App Store & Google Play'
+        type: boolean
+        default: false
+
+jobs:
+  validate:
+    name: Typecheck, Lint & Build Web / PWA Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Build Production Web / PWA Bundle
+        env:
+          VITE_APP_ENV: production
+          VITE_API_BASE_URL: ${{ vars.PRODUCTION_API_URL }}
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+
+  deploy-web:
+    name: Deploy Web & PWA (Vercel / Netlify)
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+      - name: Deploy to Vercel
+        if: ${{ vars.WEB_HOST == 'vercel' }}
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+      - name: Deploy to Netlify
+        if: ${{ vars.WEB_HOST == 'netlify' }}
+        uses: nwtgck/actions-netlify@v3.0
+        with:
+          publish-dir: './dist'
+          production-deploy: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+  build-ios:
+    name: Build & Publish iOS (App Store Connect)
+    needs: validate
+    if: github.event_name == 'push' && inputs.deploy_stores != false
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: npm ci && npm run build
+      - name: Sync Capacitor iOS & Run Fastlane Release
+        env:
+          VITE_APP_ENV: production
+          VITE_API_BASE_URL: ${{ vars.PRODUCTION_API_URL }}
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_CONTENT: ${{ secrets.APP_STORE_PRIVATE_KEY }}
+          MATCH_PASSWORD: ${{ secrets.FASTLANE_MATCH_PASSWORD }}
+        run: |
+          npx --yes @capacitor/cli@latest add ios || true
+          npx --yes @capacitor/cli@latest sync ios
+          bundle exec fastlane ios release
+
+  build-android:
+    name: Build & Publish Android (Google Play Store)
+    needs: validate
+    if: github.event_name == 'push' && inputs.deploy_stores != false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: npm ci && npm run build
+      - name: Sync Capacitor Android, Decode Keystore & Run Fastlane Release
+        env:
+          VITE_APP_ENV: production
+          VITE_API_BASE_URL: ${{ vars.PRODUCTION_API_URL }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          npx --yes @capacitor/cli@latest add android || true
+          npx --yes @capacitor/cli@latest sync android
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          bundle exec fastlane android release

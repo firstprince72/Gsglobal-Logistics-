@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gsglobal Logistics – Nationwide courier & delivery in Nigeria</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f9;--sf:#fff;--ink:#12263f;--mut:#51637a;--ln:#d5dde7;--pri:#12263f;--on:#fff;--acc:#f5a300;--ok:#1b8a5a;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1522;--sf:#13233a;--ink:#e8eef6;--mut:#9fb0c6;--ln:#26395a;--pri:#f5a300;--on:#12263f;--ok:#4fd093;--bad:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1522;--sf:#13233a;--ink:#e8eef6;--mut:#9fb0c6;--ln:#26395a;--pri:#f5a300;--on:#12263f;--ok:#4fd093;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+nav{position:sticky;top:0;background:var(--sf);border-bottom:1px solid var(--ln);z-index:5}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px 'Barlow Condensed',sans-serif;color:var(--ink);text-decoration:none}
+.logo img,.logo svg{height:40px;width:auto;display:block}
+.gs-nf{fill:#132a4a}.gs-ns{stroke:#132a4a;fill:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo .gs-nf{fill:#e8eef6}:root:not([data-theme="light"]) .logo .gs-ns{stroke:#e8eef6}}
+:root[data-theme="dark"] .logo .gs-nf{fill:#e8eef6}:root[data-theme="dark"] .logo .gs-ns{stroke:#e8eef6}
+nav a.l{color:var(--mut);text-decoration:none;margin-left:16px;font-weight:500}
+@media(max-width:760px){nav a.l.x{display:none}}
+.hero{background:#12263f;color:#fff;padding:52px 0 60px}
+.hero h1{font-size:clamp(40px,8vw,74px);max-width:11em}
+.hero p{max-width:34em;color:#c5d1e0;font-size:18px}
+.wb{background:#fff;color:#12263f;border-radius:6px;padding:18px;margin-top:24px;max-width:640px;border-left:10px solid var(--acc)}
+.wb label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink);min-width:0;width:100%}
+.row input,.row select{width:auto;flex:1 1 180px}
+.wb input{color:#12263f;background:#fff;border-color:#b9c5d4}
+button,.btn{font:600 15px Barlow,sans-serif;padding:10px 16px;border:0;border-radius:6px;background:var(--pri);color:var(--on);cursor:pointer;text-decoration:none;display:inline-block}
+.wb button{background:#12263f;color:#fff}
+button.sec,.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+button.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.mqb{min-width:104px;padding:6px 12px}
+button.mqb.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:18px}
+.card h3{font-size:24px;margin-bottom:4px}.card p{margin:0;color:var(--mut)}
+.mut,.note{color:var(--mut)}.note{font-size:14px;margin-top:8px}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.two label{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.tl{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:3px solid var(--ln)}
+.tl li{margin-bottom:12px;position:relative}
+.tl li:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.tl li:first-child:before{background:var(--ok)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--acc);color:#12263f;font-weight:600;font-size:14px}
+.pill.ok{background:var(--ok);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);font-size:15px;vertical-align:middle}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.tabs button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.stat{font:700 40px 'Barlow Condensed',sans-serif}
+footer{background:#12263f;color:#c5d1e0;padding:32px 0}footer a{color:var(--acc)}
+.msg{font-weight:600;margin:8px 0}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+#wbm{position:fixed;inset:0;background:rgba(8,16,28,.7);z-index:20;overflow:auto;padding:16px}
+#wbm .box{max-width:760px;margin:0 auto}
+img.pod{max-width:100%;max-height:260px;border-radius:6px;border:1px solid var(--ln);margin-top:8px}
+.pdrop{border:2px dashed var(--ln);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--mut);margin-top:8px;cursor:pointer}
+/* waybill sheet: always paper-white */
+.sheet{background:#fff;color:#000;border:2px solid #000;padding:16px;font:14px/1.4 Arial,sans-serif}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #000;padding-bottom:10px}
+.sheet .lg img,.sheet .lg svg{height:54px;width:auto;display:block}
+.sheet .ttl{text-align:right;font:700 26px 'Barlow Condensed',Arial,sans-serif}
+.sheet .bcw{text-align:center;padding:12px 0;border-bottom:1px solid #000}
+.sheet .bcw svg{width:min(100%,380px);height:64px;display:block;margin:0 auto}
+.sheet .no{font:700 24px 'Courier New',monospace;letter-spacing:3px;margin-top:4px}
+.sheet .g{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #000}
+.sheet .g>div{padding:8px;border-right:1px solid #000;border-bottom:1px solid #ccc}
+.sheet .g>div:nth-child(2n){border-right:0}
+.sheet b{display:block;font-size:11px;text-transform:none;color:#444}
+.sheet .sig{display:flex;gap:16px;margin-top:26px}.sheet .sig div{flex:1;border-top:1px solid #000;padding-top:3px;font-size:12px}
+@media print{body>*:not(#wbm){display:none!important}#wbm{position:static;background:none;padding:0}.noprint{display:none!important}}
+</style></head><body>
+
+<div id="pub">
+<nav><div class="w"><a class="logo" href="#home" aria-label="Gsglobal Logistics"><span class="logoslot"></span></a>
+<div><a class="l x" href="#services">Services</a><a class="l x" href="#book">Book</a><a class="l x" href="#coverage">Coverage</a><a class="l x" href="#contact">Contact</a><a class="l" href="#admin">Staff login</a></div></div></nav>
+
+<header class="hero"><div class="w">
+<h1>Every local government area. One waybill.</h1>
+<p>Gsglobal Logistics delivers parcels, documents and freight between all 36 states and the FCT: 774 local government areas, door to door.</p>
+<form class="wb" id="tf"><label for="tn">Track your shipment</label>
+<div class="row"><input id="tn" placeholder="Waybill number, e.g. E31401135221" autocomplete="off" inputmode="text"><button type="submit">Track</button></div>
+<div id="res" aria-live="polite"></div></form></div></header>
+
+<section id="services"><div class="w"><h2>What we deliver</h2><p class="mut">Pick the speed and size that fits the job.</p>
+<div class="grid">
+<div class="card"><h3>Express parcel</h3><p>Next-day between major cities: Lagos, Abuja, Port Harcourt, Kano, Ibadan, Enugu.</p></div>
+<div class="card"><h3>Inter-state delivery</h3><p>Scheduled 2 to 4 day delivery to every state capital and its LGAs.</p></div>
+<div class="card"><h3>Inter-city and intra-city</h3><p>Same-day bike and van dispatch within your city, plus city-to-city runs.</p></div>
+<div class="card"><h3>Freight and haulage</h3><p>Pallets, bulk cargo and trucks for businesses.</p></div>
+<div class="card"><h3>E-commerce fulfilment</h3><p>Store pick-up, pay on delivery and returns handling.</p></div>
+<div class="card"><h3>Documents and cheques</h3><p>Secure envelopes with signature on receipt.</p></div></div></div></section>
+
+<section id="book" style="background:var(--sf)"><div class="w"><h2>Book a delivery</h2><p class="mut">Fill in the details. You get a waybill number straight away.</p>
+<div class="card" style="margin-top:16px"><div class="two" id="bf"></div>
+<p class="note">Estimated charge: <strong id="bp">choose origin and destination</strong>. Payment is collected at pick-up (card and transfer checkout is on the roadmap).</p>
+<p><button id="bgo">Create my waybill</button></p><div id="bm" class="msg" aria-live="polite"></div></div></div></section>
+
+<section id="coverage"><div class="w"><h2>Coverage: all 774 LGAs</h2><p class="mut">Choose a state to see every local government area we serve.</p>
+<div class="row" style="margin-top:14px"><select id="cst" aria-label="State"></select></div>
+<p id="cn" style="font-weight:600;margin:12px 0 6px"></p><div id="cl" style="columns:3 180px;font-size:15px"></div></div></section>
+
+<footer id="contact"><div class="w"><h3 style="font-size:28px;color:#fff">Gsglobal Logistics</h3>
+<p>40 Ken Saro Wiwa Stadium Road, Port Harcourt, Rivers State, Nigeria</p>
+<p>Phone: <a href="tel:+2349067662981">+234 906 766 2981</a> · <a href="tel:+2348132217107">+234 813 221 7107</a><br>Email: <a href="mailto:info.gjoseph@gmail.com">info.gjoseph@gmail.com</a></p></div></footer>
+</div>
+
+<div id="adm" hidden>
+<nav><div class="w"><a class="logo" href="#home" aria-label="Gsglobal Logistics"><span class="logoslot"></span></a><div><span id="who" class="mut"></span> <button class="sec" id="out" hidden>Sign out</button> <a class="l" href="#home" style="color:var(--mut);text-decoration:none;margin-left:10px">Public site</a></div></div></nav>
+<div class="w" style="padding-top:28px;padding-bottom:50px" id="ab"></div></div>
+<div id="wbm" hidden></div>
+
+<script>
+const LG=`Abia:Aba North,Aba South,Arochukwu,Bende,Ikwuano,Isiala Ngwa North,Isiala Ngwa South,Isuikwuato,Obi Ngwa,Ohafia,Osisioma,Ugwunagbo,Ukwa East,Ukwa West,Umuahia North,Umuahia South,Umu Nneochi
+Adamawa:Demsa,Fufure,Ganye,Gayuk,Gombi,Grie,Hong,Jada,Lamurde,Madagali,Maiha,Mayo Belwa,Michika,Mubi North,Mubi South,Numan,Shelleng,Song,Toungo,Yola North,Yola South
+Akwa Ibom:Abak,Eastern Obolo,Eket,Esit Eket,Essien Udim,Etim Ekpo,Etinan,Ibeno,Ibesikpo Asutan,Ibiono Ibom,Ika,Ikono,Ikot Abasi,Ikot Ekpene,Ini,Itu,Mbo,Mkpat Enin,Nsit Atai,Nsit Ibom,Nsit Ubium,Obot Akara,Okobo,Onna,Oron,Oruk Anam,Udung Uko,Ukanafun,Uruan,Urue-Offong/Oruko,Uyo
+Anambra:Aguata,Anambra East,Anambra West,Anaocha,Awka North,Awka South,Ayamelum,Dunukofia,Ekwusigo,Idemili North,Idemili South,Ihiala,Njikoka,Nnewi North,Nnewi South,Ogbaru,Onitsha North,Onitsha South,Orumba North,Orumba South,Oyi
+Bauchi:Alkaleri,Bauchi,Bogoro,Damban,Darazo,Dass,Gamawa,Ganjuwa,Giade,Itas/Gadau,Jama'are,Katagum,Kirfi,Misau,Ningi,Shira,Tafawa Balewa,Toro,Warji,Zaki
+Bayelsa:Brass,Ekeremor,Kolokuma/Opokuma,Nembe,Ogbia,Sagbama,Southern Ijaw,Yenagoa
+Benue:Ado,Agatu,Apa,Buruku,Gboko,Guma,Gwer East,Gwer West,Katsina-Ala,Konshisha,Kwande,Logo,Makurdi,Obi,Ogbadibo,Ohimini,Oju,Okpokwu,Otukpo,Tarka,Ukum,Ushongo,Vandeikya
+Borno:Abadam,Askira/Uba,Bama,Bayo,Biu,Chibok,Damboa,Dikwa,Gubio,Guzamala,Gwoza,Hawul,Jere,Kaga,Kala/Balge,Konduga,Kukawa,Kwaya Kusar,Mafa,Magumeri,Maiduguri,Marte,Mobbar,Monguno,Ngala,Nganzai,Shani
+Cross River:Abi,Akamkpa,Akpabuyo,Bakassi,Bekwarra,Biase,Boki,Calabar Municipal,Calabar South,Etung,Ikom,Obanliku,Obubra,Obudu,Odukpani,Ogoja,Yakuur,Yala
+Delta:Aniocha North,Aniocha South,Bomadi,Burutu,Ethiope East,Ethiope West,Ika North East,Ika South,Isoko North,Isoko South,Ndokwa East,Ndokwa West,Okpe,Oshimili North,Oshimili South,Patani,Sapele,Udu,Ughelli North,Ughelli South,Ukwuani,Uvwie,Warri North,Warri South,Warri South West
+Ebonyi:Abakaliki,Afikpo North,Afikpo South,Ebonyi,Ezza North,Ezza South,Ikwo,Ishielu,Ivo,Izzi,Ohaozara,Ohaukwu,Onicha
+Edo:Akoko-Edo,Egor,Esan Central,Esan North-East,Esan South-East,Esan West,Etsako Central,Etsako East,Etsako West,Igueben,Ikpoba Okha,Oredo,Orhionmwon,Ovia North-East,Ovia South-West,Owan East,Owan West,Uhunmwonde
+Ekiti:Ado Ekiti,Efon,Ekiti East,Ekiti South-West,Ekiti West,Emure,Gbonyin,Ido Osi,Ijero,Ikere,Ikole,Ilejemeje,Irepodun/Ifelodun,Ise/Orun,Moba,Oye
+Enugu:Aninri,Awgu,Enugu East,Enugu North,Enugu South,Ezeagu,Igbo Etiti,Igbo Eze North,Igbo Eze South,Isi Uzo,Nkanu East,Nkanu West,Nsukka,Oji River,Udenu,Udi,Uzo Uwani
+FCT:Abaji,Bwari,Gwagwalada,Kuje,Kwali,Municipal Area Council
+Gombe:Akko,Balanga,Billiri,Dukku,Funakaye,Gombe,Kaltungo,Kwami,Nafada,Shongom,Yamaltu/Deba
+Imo:Aboh Mbaise,Ahiazu Mbaise,Ehime Mbano,Ezinihitte Mbaise,Ideato North,Ideato South,Ihitte/Uboma,Ikeduru,Isiala Mbano,Isu,Mbaitoli,Ngor Okpala,Njaba,Nkwerre,Nwangele,Obowo,Oguta,Ohaji/Egbema,Okigwe,Orlu,Orsu,Oru East,Oru West,Owerri Municipal,Owerri North,Owerri West,Unuimo
+Jigawa:Auyo,Babura,Biriniwa,Birnin Kudu,Buji,Dutse,Gagarawa,Garki,Gumel,Guri,Gwaram,Gwiwa,Hadejia,Jahun,Kafin Hausa,Kaugama,Kazaure,Kiri Kasama,Kiyawa,Maigatari,Malam Madori,Miga,Ringim,Roni,Sule Tankarkar,Taura,Yankwashi
+Kaduna:Birnin Gwari,Chikun,Giwa,Igabi,Ikara,Jaba,Jema'a,Kachia,Kaduna North,Kaduna South,Kagarko,Kajuru,Kaura,Kauru,Kubau,Kudan,Lere,Makarfi,Sabon Gari,Sanga,Soba,Zangon Kataf,Zaria
+Kano:Ajingi,Albasu,Bagwai,Bebeji,Bichi,Bunkure,Dala,Dambatta,Dawakin Kudu,Dawakin Tofa,Doguwa,Fagge,Gabasawa,Garko,Garun Mallam,Gaya,Gezawa,Gwale,Gwarzo,Kabo,Kano Municipal,Karaye,Kibiya,Kiru,Kumbotso,Kunchi,Kura,Madobi,Makoda,Minjibir,Nasarawa,Rano,Rimin Gado,Rogo,Shanono,Sumaila,Takai,Tarauni,Tofa,Tsanyawa,Tudun Wada,Ungogo,Warawa,Wudil
+Katsina:Bakori,Batagarawa,Batsari,Baure,Bindawa,Charanchi,Dandume,Danja,Dan Musa,Daura,Dutsi,Dutsin-Ma,Faskari,Funtua,Ingawa,Jibia,Kafur,Kaita,Kankara,Kankia,Katsina,Kurfi,Kusada,Mai'Adua,Malumfashi,Mani,Mashi,Matazu,Musawa,Rimi,Sabuwa,Safana,Sandamu,Zango
+Kebbi:Aleiro,Arewa Dandi,Argungu,Augie,Bagudo,Birnin Kebbi,Bunza,Dandi,Fakai,Gwandu,Jega,Kalgo,Koko/Besse,Maiyama,Ngaski,Sakaba,Shanga,Suru,Danko/Wasagu,Yauri,Zuru
+Kogi:Adavi,Ajaokuta,Ankpa,Bassa,Dekina,Ibaji,Idah,Igalamela-Odolu,Ijumu,Kabba/Bunu,Kogi,Lokoja,Mopa-Muro,Ofu,Ogori/Magongo,Okehi,Okene,Olamaboro,Omala,Yagba East,Yagba West
+Kwara:Asa,Baruten,Edu,Ekiti,Ifelodun,Ilorin East,Ilorin South,Ilorin West,Irepodun,Isin,Kaiama,Moro,Offa,Oke Ero,Oyun,Pategi
+Lagos:Agege,Ajeromi-Ifelodun,Alimosho,Amuwo-Odofin,Apapa,Badagry,Epe,Eti-Osa,Ibeju-Lekki,Ifako-Ijaiye,Ikeja,Ikorodu,Kosofe,Lagos Island,Lagos Mainland,Mushin,Ojo,Oshodi-Isolo,Shomolu,Surulere
+Nasarawa:Akwanga,Awe,Doma,Karu,Keana,Keffi,Kokona,Lafia,Nasarawa,Nasarawa Egon,Obi,Toto,Wamba
+Niger:Agaie,Agwara,Bida,Borgu,Bosso,Chanchaga,Edati,Gbako,Gurara,Katcha,Kontagora,Lapai,Lavun,Magama,Mariga,Mashegu,Mokwa,Moya,Paikoro,Rafi,Rijau,Shiroro,Suleja,Tafa,Wushishi
+Ogun:Abeokuta North,Abeokuta South,Ado-Odo/Ota,Egbado North,Egbado South,Ewekoro,Ifo,Ijebu East,Ijebu North,Ijebu North East,Ijebu Ode,Ikenne,Imeko Afon,Ipokia,Obafemi Owode,Odeda,Odogbolu,Ogun Waterside,Remo North,Shagamu
+Ondo:Akoko North-East,Akoko North-West,Akoko South-East,Akoko South-West,Akure North,Akure South,Ese Odo,Idanre,Ifedore,Ilaje,Ile Oluji/Okeigbo,Irele,Odigbo,Okitipupa,Ondo East,Ondo West,Ose,Owo
+Osun:Atakunmosa East,Atakunmosa West,Aiyedaade,Aiyedire,Boluwaduro,Boripe,Ede North,Ede South,Egbedore,Ejigbo,Ife Central,Ife East,Ife North,Ife South,Ifedayo,Ifelodun,Ila,Ilesa East,Ilesa West,Irepodun,Irewole,Isokan,Iwo,Obokun,Odo Otin,Ola Oluwa,Olorunda,Oriade,Orolu,Osogbo
+Oyo:Afijio,Akinyele,Atiba,Atisbo,Egbeda,Ibadan North,Ibadan North-East,Ibadan North-West,Ibadan South-East,Ibadan South-West,Ibarapa Central,Ibarapa East,Ibarapa North,Ido,Irepo,Iseyin,Itesiwaju,Iwajowa,Kajola,Lagelu,Ogbomosho North,Ogbomosho South,Ogo Oluwa,Olorunsogo,Oluyole,Ona Ara,Orelope,Ori Ire,Oyo East,Oyo West,Saki East,Saki West,Surulere
+Plateau:Barkin Ladi,Bassa,Bokkos,Jos East,Jos North,Jos South,Kanam,Kanke,Langtang North,Langtang South,Mangu,Mikang,Pankshin,Qua'an Pan,Riyom,Shendam,Wase
+Rivers:Abua/Odual,Ahoada East,Ahoada West,Akuku-Toru,Andoni,Asari-Toru,Bonny,Degema,Eleme,Emohua,Etche,Gokana,Ikwerre,Khana,Obio/Akpor,Ogba/Egbema/Ndoni,Ogu/Bolo,Okrika,Omuma,Opobo/Nkoro,Oyigbo,Port Harcourt,Tai
+Sokoto:Binji,Bodinga,Dange Shuni,Gada,Goronyo,Gudu,Gwadabawa,Illela,Isa,Kebbe,Kware,Rabah,Sabon Birni,Shagari,Silame,Sokoto North,Sokoto South,Tambuwal,Tangaza,Tureta,Wamako,Wurno,Yabo
+Taraba:Ardo Kola,Bali,Donga,Gashaka,Gassol,Ibi,Jalingo,Karim Lamido,Kurmi,Lau,Sardauna,Takum,Ussa,Wukari,Yorro,Zing
+Yobe:Bade,Bursari,Damaturu,Fika,Fune,Geidam,Gujba,Gulani,Jakusko,Karasuwa,Machina,Nangere,Nguru,Potiskum,Tarmuwa,Yunusari,Yusufari
+Zamfara:Anka,Bakura,Birnin Magaji/Kiyaw,Bukkuyum,Bungudu,Gummi,Gusau,Kaura Namoda,Maradun,Maru,Shinkafi,Talata Mafara,Tsafe,Zurmi`;
+
+const ST={};LG.split("\n").forEach(l=>{const i=l.indexOf(":");ST[l.slice(0,i)]=l.slice(i+1).split(",")});
+const NAMES=Object.keys(ST);
+const FLOW=["Booked","Picked up","At origin hub","Outbound, in transit","At destination hub","Out for delivery","Delivered"];
+const OWNER={e:"firstprince72@gmail.com",h:"2b47af1edfbc3eed9739c77e5ccdaf11003a4b15f12e822c7c2d79bf5b2115ee"};
+const TABS={staff:["Overview","Scan","Shipments"],manager:["Overview","Scan","Shipments","Ship manager"],admin:["Overview","Scan","Shipments","Ship manager","Users","Settings"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Date().toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
+const opt=a=>a.map(n=>`<option>${esc(n)}</option>`).join("");
+const C=["shipments","staff","manifests","settings"];
+let M={shipments:{},staff:{},manifests:{},settings:{}},db=null,SES=null,tab="Overview",cur=null,msg="";
+try{C.forEach(c=>{M[c]=JSON.parse(localStorage.getItem("gsg_"+c)||"{}")})}catch(e){}
+async function put(c,id,o){M[c][id]=o;
+ if(db){try{await db.doc(c+"/"+id).set(o)}catch(e){msg="Could not save to shared storage ("+(e.code||e.message)+").";}}
+ else try{localStorage.setItem("gsg_"+c,JSON.stringify(M[c]))}catch(e){}
+ draw()}
+async function del(c,id){delete M[c][id];if(db){try{await db.doc(c+"/"+id).delete()}catch(e){}}else try{localStorage.setItem("gsg_"+c,JSON.stringify(M[c]))}catch(e){}draw()}
+(async()=>{try{const d=await claude.use("db");if(!d)return;db=d;C.forEach(c=>d.collection(c).onSnapshot(q=>{M[c]={};q.docs.forEach(x=>M[c][x.id]=x.data());draw()},()=>{}))}catch(e){}})();
+
+/* credentials: PBKDF2-SHA256 */
+async function hash(email,pw){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(email.toLowerCase()+":"+pw),"PBKDF2",false,["deriveBits"]);
+ const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode("gsglobal-v1"),iterations:150000},k,256);
+ return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
+const sid=e=>e.toLowerCase().replace(/[^a-z0-9]/g,"_");
+
+/* barcode: Code 39 */
+const P={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","E":"wnnnwwnnn","*":"nwnnwnwnn"};
+function barcode(t){let x=0,r="";for(const ch of "*"+t+"*"){const p=P[ch];for(let i=0;i<9;i++){const w=p[i]=="w"?3:1;if(i%2==0)r+=`<rect x="${x}" width="${w}" height="60" fill="#000"/>`;x+=w}x+=1}
+ return `<svg viewBox="0 0 ${x} 60" preserveAspectRatio="none" role="img" aria-label="Barcode ${esc(t)}">${r}</svg>`}
+const defLogo=`<svg viewBox="0 0 284 96" role="img" aria-label="Gsglobal Logistics">
+<path class="gs-ns" stroke="#132a4a" fill="none" stroke-width="3.6" stroke-linecap="round" d="M19.5 66.5 A34 34 0 1 1 69.9 22.0 M79.6 35.6 A34 34 0 0 1 25.3 73.3"/>
+<path class="gs-ns" stroke="#132a4a" fill="none" stroke-width="3" stroke-linecap="round" d="M20.5 28 Q45 34 65 26 M44 14.5 Q37 22 35 30 M52 14.5 Q58 21 59 28 M31 69 Q52 63 75 68 M38 67 Q40 75 45 81.5 M60 66.5 Q57 75 52 81.5"/>
+<path class="gs-ns" stroke="#132a4a" fill="none" stroke-width="5" stroke-linecap="round" d="M43 40 C39 34 24 34 23 47 C22 54 26 59 31 59 M34 48 L43 48 M49 56 C53 63 72 63 73 53 L73 51 L56 51"/>
+<path fill="#df6828" d="M10 68 C20 71 38 60 76 20 L79 23 C42 64 21 74 10 68 Z"/>
+<path fill="#cc551c" d="M11 73 C22 76 40 65 78 23 L81 26 C44 68 23 79 11 73 Z"/>
+<path fill="#b84414" d="M13 78 C25 81 43 70 80 26 L83 28 C47 73 27 84 13 78 Z"/>
+<path fill="#cc551c" d="M70 16 L92 11 L86 33 L79 24 Z"/>
+<text x="102" y="53" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="40" letter-spacing="-0.6" class="gs-nf" fill="#132a4a">Gsglobal</text>
+<text x="180" y="74" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="14" letter-spacing="8.5" fill="#c9541d">LOGISTICS</text>
+</svg>`;
+const logo=()=>M.settings.logo&&M.settings.logo.data?`<img src="${esc(M.settings.logo.data)}" alt="Gsglobal Logistics logo">`:defLogo;
+const hasPod=w=>!!(w&&(w.pod||w.rby||w.podn));
+const podBlock=w=>hasPod(w)?`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><p style="margin:0"><strong>Proof of delivery</strong>${w.rby?` · received by ${esc(w.rby)}`:""}${w.podt?` <span class="mut">(${esc(w.podt)})</span>`:""}</p>${w.podn?`<p class="mut" style="margin:4px 0 0">${esc(w.podn)}</p>`:""}${w.pod?`<img class="pod" alt="Proof of delivery" src="${esc(w.pod)}">`:""}</div>`:"";
+function sheet(w){return `<div class="sheet" id="sheet"><div class="top"><div class="lg">${logo()}</div><div class="ttl">WAYBILL<div style="font:12px Arial">${esc(w.created)}</div></div></div>
+<div class="bcw">${barcode(w.id)}<div class="no">${esc(w.id)}</div></div>
+<div class="g"><div><b>From (sender)</b>${esc(w.sender)}<br>${esc(w.sphone)}</div><div><b>To (receiver)</b>${esc(w.receiver)}<br>${esc(w.rphone)}</div>
+<div><b>Origin</b>${esc(w.ol)}, ${esc(w.os)}</div><div><b>Destination</b>${esc(w.dl)}, ${esc(w.ds)}</div>
+<div><b>Delivery address</b>${esc(w.addr)}</div><div><b>Item / weight</b>${esc(w.item||"Parcel")} · ${esc(w.kg)} kg</div>
+<div><b>Service / charge</b>${esc(w.svc)} · ₦${Number(w.fee||0).toLocaleString("en-NG")}</div><div><b>Status</b>${esc(FLOW[w.status])}</div></div>
+<div class="sig"><div>Sender signature</div><div>Courier</div><div>Receiver signature and date</div></div>
+<p style="font-size:11px;margin:10px 0 0">Gsglobal Logistics · 40 Ken Saro Wiwa Stadium Road, Port Harcourt · +234 906 766 2981 · info.gjoseph@gmail.com</p></div>`}
+
+function lgaPick(p,st){return `<div><label for="${p}s">${st}</label><select id="${p}s">${opt(NAMES)}</select></div><div><label for="${p}l">LGA</label><select id="${p}l"></select></div>`}
+function bindLga(p){const s=$(p+"s"),l=$(p+"l");const f=()=>{l.innerHTML=opt(ST[s.value])};s.onchange=f;f()}
+const fld=(i,l,t="text",ph="")=>`<div><label for="${i}">${l}</label><input id="${i}" type="${t}" placeholder="${ph}"${t=="number"?' min="0.5" step="0.5"':""}></div>`;
+function form(p){return fld(p+"sn","Sender name")+fld(p+"sp","Sender phone","tel")+fld(p+"rn","Receiver name")+fld(p+"rp","Receiver phone","tel")+lgaPick(p+"o","Origin state")+lgaPick(p+"d","Destination state")+
+ fld(p+"ad","Delivery address")+fld(p+"it","Item description")+fld(p+"kg","Weight (kg)","number","2")+`<div><label for="${p}sv">Service</label><select id="${p}sv"><option>Standard</option><option>Express</option></select></div>`}
+function fee(p){const kg=Math.max(.5,+$(p+"kg").value||1),z=$(p+"os").value==$(p+"ds").value?($(p+"ol").value==$(p+"dl").value?1:1.8):3.2;
+ return Math.round((1500+kg*450)*z*($(p+"sv").value=="Express"?1.5:1)/50)*50}
+function newNo(){let n;do{n="E"+Array.from(crypto.getRandomValues(new Uint8Array(11)),b=>b%10).join("")}while(M.shipments[n]);return n}
+function mk(p,src){const g=i=>$(p+i).value.trim();
+ if(!g("sn")||!g("rn")||!g("ad")||!g("sp")||!g("rp"))return null;
+ return {id:newNo(),sender:g("sn"),sphone:g("sp"),receiver:g("rn"),rphone:g("rp"),os:$(p+"os").value,ol:$(p+"ol").value,ds:$(p+"ds").value,dl:$(p+"dl").value,addr:g("ad"),item:g("it"),kg:g("kg")||"1",svc:$(p+"sv").value,fee:fee(p),status:0,src,created:now(),ev:[{s:FLOW[0],t:now(),l:$(p+"ol").value+", "+$(p+"os").value}]}}
+
+/* public site */
+$("bf").innerHTML=form("b");bindLga("bo");bindLga("bd");
+const up=()=>{$("bp").textContent="₦"+fee("b").toLocaleString("en-NG")};$("bf").oninput=up;$("bf").onchange=up;setTimeout(up,0);
+$("bgo").onclick=async()=>{const w=mk("b","online"),m=$("bm");if(!w){m.className="msg bad";m.textContent="Enter both names and phone numbers and the delivery address.";return}
+ await put("shipments",w.id,w);m.className="msg ok";m.textContent="Waybill "+w.id+" created. Keep this number to track your parcel.";showWb(w.id,false)};
+$("cst").innerHTML=opt(NAMES);$("cst").value="Rivers";
+$("cst").onchange=()=>{const a=ST[$("cst").value];$("cn").textContent=$("cst").value+": "+a.length+" local government areas";$("cl").innerHTML=a.map(x=>`<div>${esc(x)}</div>`).join("")};$("cst").onchange();
+$("tf").onsubmit=e=>{e.preventDefault();const id=$("tn").value.trim().toUpperCase(),o=$("res"),w=M.shipments[id];
+ if(!id){o.innerHTML="";return}
+ if(!w){o.innerHTML=`<div class="card" style="margin-top:12px"><strong>No shipment found for ${esc(id)}.</strong><p>Check the number on your waybill and try again.</p></div>`;return}
+ o.innerHTML=`<div class="card" style="margin-top:12px;color:var(--ink)"><span class="pill ${w.status==6?"ok":""}">${FLOW[w.status]}</span><p style="margin:8px 0 0;color:var(--ink)"><strong>${esc(w.os)} to ${esc(w.ds)}</strong> · for ${esc(w.receiver)}</p>
+ <ul class="tl">${[...w.ev].reverse().map(v=>`<li><strong>${esc(v.s)}</strong><br><span class="mut">${esc(v.t)}${v.l?" · "+esc(v.l):""}</span></li>`).join("")}</ul>
+ ${podBlock(w)}</div>`};
+
+/* waybill modal */
+function showWb(id,staff,pmsg){cur=id;const w=M.shipments[id];if(!w)return;const m=$("wbm");m.hidden=false;m.onpaste=null;
+ m.innerHTML=`<div class="box"><div class="card noprint" style="margin-bottom:10px"><div class="row">
+ <button id="wp">Print / PDF</button><button class="sec" id="wd">Download waybill</button><button class="sec" id="wc">Close</button></div>
+ <p class="note">To save as PDF, use the artifact menu: Export → PDF, with this waybill open.</p>
+ ${staff?`<div class="two" style="margin-top:10px"><div><label for="ws">Status</label><select id="ws">${FLOW.map((f,i)=>`<option value="${i}"${i==w.status?" selected":""}>${f}</option>`).join("")}</select></div>
+ <div><label for="pn">POD: received by</label><input id="pn" placeholder="Recipient full name" value="${esc(w.rby||"")}"></div>
+ <div><label for="pnote">Manual POD details / note</label><input id="pnote" placeholder="e.g. Signed paper, ID checked, left at reception" value="${esc(w.podn||"")}"></div></div>
+ <div style="margin-top:12px"><strong style="font-size:14px;display:block;margin-bottom:6px">Upload or input Proof of Delivery (POD)</strong>
+ <div class="row">
+ <label class="btn sec" style="cursor:pointer;margin:0">Select image / screenshot<input id="pf" type="file" accept="image/*" hidden></label>
+ <label class="btn sec" style="cursor:pointer;margin:0">Camera photo<input id="pfc" type="file" accept="image/*" capture="environment" hidden></label>
+ <button type="button" class="sec" id="ppbtn">Paste screenshot</button>
+ <button type="button" id="psave">Save manual POD</button>
+ ${w.pod?`<button type="button" class="bad" id="pdel">Remove POD image</button>`:""}
+ </div>
+ <div id="ppaste" class="pdrop" tabindex="0">Or click here and press <strong>Ctrl+V</strong> / <strong>Cmd+V</strong> to paste a screenshot directly.</div>
+ <div id="pm" class="msg ${pmsg?"ok":""}" aria-live="polite">${esc(pmsg||"")}</div></div>`:""}
+ ${podBlock(w)}</div>${sheet(w)}</div>`;
+ $("wc").onclick=()=>{m.onpaste=null;m.hidden=true;cur=null};
+ $("wp").onclick=()=>{try{window.print()}catch(e){}};
+ $("wd").onclick=async()=>{try{const d=await claude.use("downloads");if(!d)return;await d.save({filename:w.id+".html",data:`<!DOCTYPE html><meta charset="utf-8"><title>${w.id}</title><body style="margin:16px">${sheet(w)}</body>`})}catch(e){}};
+ if(staff){
+  $("ws").onchange=()=>setStatus(id,+$("ws").value,"Updated by "+SES.name);
+  $("pf").onchange=e=>{pod(id,e.target.files[0],"POD image uploaded by ");e.target.value=""};
+  $("pfc").onchange=e=>{pod(id,e.target.files[0],"POD photo uploaded by ");e.target.value=""};
+  $("psave").onclick=()=>saveManualPod(id);
+  if($("pdel"))$("pdel").onclick=async()=>{const x=M.shipments[id];if(!x)return;delete x.pod;await put("shipments",id,x);showWb(id,true,"POD image removed.")};
+  $("ppaste").onclick=()=>$("ppaste").focus();
+  $("ppbtn").onclick=async()=>{const pm=$("pm");
+   if(navigator.clipboard&&navigator.clipboard.read){
+    try{const items=await navigator.clipboard.read();
+     for(const it of items){const t=it.types.find(x=>x.startsWith("image/"));if(t){const blob=await it.getType(t);pod(id,blob,"POD screenshot pasted by ");return}}
+     if(pm){pm.className="msg bad";pm.textContent="No image found in clipboard. Take a screenshot first, then paste."}return;
+    }catch(e){}
+   }
+   $("ppaste").focus();if(pm){pm.className="msg";pm.textContent="Press Ctrl+V (or Cmd+V on Mac) to paste your screenshot."}
+  };
+  m.onpaste=e=>{const items=e.clipboardData&&e.clipboardData.items;if(!items)return;
+   for(const it of items){if(it.type&&it.type.startsWith("image/")){e.preventDefault();const f=it.getAsFile();if(f)pod(id,f,"POD screenshot pasted by ");return}}
+   if(document.activeElement===$("ppaste")&&$("pm")){$("pm").className="msg bad";$("pm").textContent="Clipboard does not contain an image screenshot."}
+  };
+ }
+}
+async function setStatus(id,s,l){const w=M.shipments[id];if(!w||w.status===s)return;w.status=s;w.ev.push({s:FLOW[s],t:now(),l:l||""});await put("shipments",id,w);if(cur==id)showWb(id,!!SES)}
+function pod(id,f,note){if(!f)return;const pm=$("pm");if(pm){pm.className="msg";pm.textContent="Processing image..."}
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");
+ c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ const w=M.shipments[id];if(!w)return;w.pod=c.toDataURL("image/jpeg",.72);
+ if($("pn"))w.rby=$("pn").value.trim();if($("pnote"))w.podn=$("pnote").value.trim();w.podt=now();
+ if(w.status<6){w.status=6;w.ev.push({s:FLOW[6],t:now(),l:(note||"POD uploaded by ")+SES.name})}
+ await put("shipments",id,w);showWb(id,true,"POD image saved.")};
+ im.onerror=()=>{if($("pm")){$("pm").className="msg bad";$("pm").textContent="Could not read that image. Try a PNG or JPG screenshot/photo."}};
+ im.src=r.result};r.readAsDataURL(f)}
+async function saveManualPod(id){const w=M.shipments[id],pm=$("pm");if(!w)return;
+ const rby=$("pn")?$("pn").value.trim():"",podn=$("pnote")?$("pnote").value.trim():"";
+ if(!rby&&!podn&&!w.pod){if(pm){pm.className="msg bad";pm.textContent="Enter the recipient name or manual POD details first."}return}
+ w.rby=rby;w.podn=podn;w.podt=now();
+ if(w.status<6){w.status=6;w.ev.push({s:FLOW[6],t:now(),l:"Manual POD by "+SES.name+(rby?" · received by "+rby:"")})}
+ await put("shipments",id,w);showWb(id,true,"Manual POD saved.")}
+
+/* admin */
+function setLogo(){document.querySelectorAll(".logoslot").forEach(e=>e.innerHTML=logo())}
+function draw(){setLogo();if(!$("adm").hidden)adm();if(cur&&!$("wbm").hidden){}}
+function adm(){const a=$("ab");$("who").textContent=SES?SES.name+" ("+SES.role+")":"";$("out").hidden=!SES;
+ if(!SES){a.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h3>Staff login</h3><p>Sign in to open the dashboard.</p><div style="margin-top:12px"><label for="le">Email</label><input id="le" type="email" autocomplete="username"><label for="lp" style="margin-top:8px;display:block">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+ <p><button id="lg">Sign in</button></p><div class="msg bad" id="lm">${esc(msg)}</div></div>`;
+ $("lg").onclick=login;$("lp").onkeydown=e=>{if(e.key=="Enter")login()};return}
+ const tb=TABS[SES.role]||TABS.staff;if(!tb.includes(tab))tab="Overview";
+ const S=Object.values(M.shipments).sort((x,y)=>y.id.localeCompare(x.id));
+ let h=`<div class="tabs">${tb.map(t=>`<button class="${t==tab?"on":""}" data-t="${t}">${t}</button>`).join("")}</div>`;
+ if(msg)h+=`<div class="msg bad">${esc(msg)}</div>`;
+ if(tab=="Overview"){const c=i=>S.filter(s=>s.status==i).length;
+  h+=`<div class="grid">${[["Total shipments",S.length],["New bookings",c(0)],["At origin hub",c(2)],["Outbound",c(3)],["At destination hub",c(4)],["Out for delivery",c(5)],["Delivered",c(6)]].map(x=>`<div class="card"><div class="stat">${x[1]}</div>${x[0]}</div>`).join("")}</div>
+  <div class="card" style="margin-top:14px"><h3>Create a waybill</h3><div class="two" id="sf" style="margin-top:10px">${form("s")}</div><p><button id="sgo">Generate waybill</button></p></div>`}
+ if(tab=="Scan"){h+=`<div class="card"><h3>Scan waybill</h3><p>Click the box and scan the barcode with a handheld scanner, or type the number and press Enter.</p>
+  <div class="row" style="margin-top:10px"><select id="sa" style="flex:1 1 220px">${[["1","Pick-up scan"],["2","Inbound: arrived at origin hub"],["3","Outbound: dispatched"],["4","Inbound: arrived at destination hub"],["5","Out for delivery"],["6","Delivered"]].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select>
+  <input id="sc" placeholder="Waybill number" autocomplete="off" style="flex:2 1 240px"></div><div id="sm" class="msg"></div></div><div class="card" style="margin-top:14px"><h3>Recent scans</h3><ul class="tl">${scans().map(v=>`<li><strong>${esc(v.id)}</strong> ${esc(v.s)}<br><span class="mut">${esc(v.t)}${v.l?" · "+esc(v.l):""}</span></li>`).join("")||"<li>No scans yet.</li>"}</ul></div>`}
+ if(tab=="Shipments")h+=`<div class="card"><h3>All shipments</h3><div class="scroll"><table><thead><tr><th>Waybill</th><th>Receiver</th><th>Route</th><th>Status</th><th>POD</th><th></th></tr></thead><tbody>${S.map(w=>`<tr><td><strong>${esc(w.id)}</strong></td><td>${esc(w.receiver)}</td><td>${esc(w.ol)}, ${esc(w.os)} to ${esc(w.dl)}, ${esc(w.ds)}</td><td><span class="pill ${w.status==6?"ok":""}">${FLOW[w.status]}</span></td><td>${hasPod(w)?`<span class="pill ok">POD ✓</span>`:`<span class="mut">—</span>`}</td><td><button class="sec" data-v="${esc(w.id)}">Open / POD</button></td></tr>`).join("")||`<tr><td colspan="6" class="mut">No shipments yet.</td></tr>`}</tbody></table></div></div>`;
+ if(tab=="Ship manager"){const Q=S.filter(s=>s.status==1||s.status==2),MF=Object.values(M.manifests).sort((a,b)=>b.id.localeCompare(a.id));
+  h+=`<div class="card"><h3>Outbound: build a manifest</h3><p>1. Enter vehicle number, driver name, and destination state. 2. Use the tick buttons to select shipments, then add the manifest.</p>
+  <div class="two" style="margin-top:12px">${fld("mv","Vehicle number / plate")+fld("md","Driver name")+`<div><label for="mt">Destination hub (state)</label><select id="mt">${opt(NAMES)}</select></div>`}</div>
+  <div class="row" style="margin-top:16px;justify-content:space-between"><strong>Select shipments (<span id="mqn">0</span> selected)</strong>
+  <div class="row"><button type="button" class="sec" id="mqs">Tick matching state</button><button type="button" class="sec" id="mqa">Tick all</button><button type="button" class="sec" id="mqc">Clear</button></div></div>
+  <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Select</th><th>Waybill</th><th>Receiver</th><th>Route</th><th>Status</th></tr></thead><tbody>${Q.map(w=>`<tr><td><button type="button" class="sec mqb" data-mq="${esc(w.id)}" data-ds="${esc(w.ds)}" aria-pressed="false">Tick</button></td><td><strong>${esc(w.id)}</strong></td><td>${esc(w.receiver)}</td><td>${esc(w.ol)}, ${esc(w.os)} to ${esc(w.dl)}, ${esc(w.ds)}</td><td><span class="pill">${FLOW[w.status]}</span></td></tr>`).join("")||`<tr><td colspan="5" class="mut">No shipments are waiting. Scan packages in as picked up or at the origin hub first.</td></tr>`}</tbody></table></div>
+  <div id="mm" class="msg" aria-live="polite"></div><p><button id="mgo">Create manifest</button></p></div>
+  <div class="card" style="margin-top:14px"><h3>Trips</h3><div class="scroll"><table><thead><tr><th>Trip</th><th>Vehicle / driver</th><th>To</th><th>Parcels</th><th>Status</th><th></th></tr></thead><tbody>${MF.map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.v)} / ${esc(f.d)}</td><td>${esc(f.to)}</td><td>${f.ids.length}</td><td><span class="pill ${f.st=="Arrived"?"ok":""}">${esc(f.st)}</span></td><td>${f.st=="Open"?`<button class="sec" data-md="${esc(f.id)}">Dispatch</button>`:f.st=="Dispatched"?`<button class="sec" data-ma="${esc(f.id)}">Receive inbound</button>`:""}</td></tr>`).join("")||`<tr><td colspan="6" class="mut">No trips yet.</td></tr>`}</tbody></table></div></div>`}
+ if(tab=="Users"){h+=`<div class="card"><h3>Add staff</h3><div class="two" style="margin-top:10px">${fld("un","Full name")+fld("ue","Email","email")+fld("up","Temporary password","text")}<div><label for="ur">Role</label><select id="ur"><option value="staff">Staff: scan, update, POD</option><option value="manager">Ship manager: staff + manifests</option><option value="admin">Admin: everything</option></select></div></div><p><button id="ugo">Add user</button></p></div>
+  <div class="card" style="margin-top:14px"><h3>Team</h3><div class="scroll"><table><tbody><tr><td>${esc(OWNER.e)}</td><td>Owner</td><td>admin</td><td></td></tr>${Object.values(M.staff).map(u=>`<tr><td>${esc(u.email)}<br><span class="mut">${esc(u.name)}</span></td><td><select data-r="${esc(sid(u.email))}">${["staff","manager","admin"].map(r=>`<option${r==u.role?" selected":""}>${r}</option>`).join("")}</select></td><td></td><td><button class="bad" data-x="${esc(sid(u.email))}">Remove</button></td></tr>`).join("")}</tbody></table></div></div>`}
+ if(tab=="Settings")h+=`<div class="card"><h3>Company logo</h3><p>Shown on every waybill (top left) and in the site header.</p><div style="margin:12px 0;max-width:260px">${logo()}</div><label class="btn" style="cursor:pointer">Upload logo<input id="lf" type="file" accept="image/*" hidden></label> <button class="sec" id="lr">Use default</button></div>`;
+ a.innerHTML=h;wire()}
+function scans(){const r=[];Object.values(M.shipments).forEach(w=>w.ev.forEach(v=>r.push({id:w.id,...v})));return r.slice(-12).reverse()}
+async function login(){const e=$("le").value.trim().toLowerCase(),p=$("lp").value;msg="";
+ if(!e||!p||!crypto.subtle){$("lm").textContent="Enter your email and password.";return}
+ $("lg").disabled=true;const h=await hash(e,p);let s=null;
+ if(e==OWNER.e&&h==OWNER.h)s={email:e,name:"Owner",role:"admin"};
+ else{const u=M.staff[sid(e)];if(u&&u.h==h)s={email:e,name:u.name,role:u.role}}
+ if(!s){msg="Email or password is incorrect.";adm();return}
+ SES=s;try{sessionStorage.setItem("gsg_s",JSON.stringify(s))}catch(x){}adm()}
+$("out").onclick=()=>{SES=null;try{sessionStorage.removeItem("gsg_s")}catch(e){}adm()};
+function wire(){const a=$("ab");
+ a.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;msg="";adm()});
+ a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>showWb(b.dataset.v,true));
+ if($("sf")){bindLga("so");bindLga("sd");$("sgo").onclick=async()=>{const w=mk("s","staff");if(!w){msg="Enter both names, both phone numbers and the delivery address.";adm();return}msg="";await put("shipments",w.id,w);showWb(w.id,true)}}
+ if($("sc")){$("sc").focus();$("sc").onkeydown=async e=>{if(e.key!="Enter")return;const id=$("sc").value.trim().toUpperCase(),m=$("sm");
+  if(!M.shipments[id]){m.className="msg bad";m.textContent="No shipment "+id;return}
+  const st=+$("sa").value;await setStatus(id,st,SES.name);m.className="msg ok";
+  m.innerHTML=`${esc(id)}: ${esc(FLOW[st])} <button type="button" class="sec" style="margin-left:8px;padding:4px 10px" id="spod">Add / view POD</button>`;
+  $("spod").onclick=()=>showWb(id,true);$("sc").value="";if($("sc"))$("sc").focus()}}
+ const setTick=(b,on)=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"✓ Selected":"Tick"};
+ const updTickCount=()=>{if($("mqn"))$("mqn").textContent=a.querySelectorAll(".mqb.on").length};
+ a.querySelectorAll(".mqb").forEach(b=>b.onclick=()=>{setTick(b,!b.classList.contains("on"));updTickCount();if($("mm"))$("mm").textContent=""});
+ if($("mqs"))$("mqs").onclick=()=>{const st=$("mt").value;let n=0;a.querySelectorAll(".mqb").forEach(b=>{const ok=b.dataset.ds==st;if(ok){setTick(b,true);n++}});updTickCount();if($("mm")){$("mm").className=n?"msg ok":"msg bad";$("mm").textContent=n?n+" shipment(s) ticked for "+st+".":"No waiting shipments match "+st+"."}};
+ if($("mqa"))$("mqa").onclick=()=>{a.querySelectorAll(".mqb").forEach(b=>setTick(b,true));updTickCount();if($("mm"))$("mm").textContent=""};
+ if($("mqc"))$("mqc").onclick=()=>{a.querySelectorAll(".mqb").forEach(b=>setTick(b,false));updTickCount();if($("mm"))$("mm").textContent=""};
+ if($("mgo"))$("mgo").onclick=async()=>{const v=$("mv").value.trim(),d=$("md").value.trim(),ids=[...a.querySelectorAll(".mqb.on")].map(x=>x.dataset.mq),m=$("mm");
+  if(!v||!d){m.className="msg bad";m.textContent="Enter the vehicle number and driver name first.";return}
+  if(!ids.length){m.className="msg bad";m.textContent="Tick at least one shipment before adding the manifest.";return}
+  m.textContent="";msg="";const id="TRIP-"+Date.now().toString(36).toUpperCase();await put("manifests",id,{id,v,d,to:$("mt").value,ids,st:"Open",t:now()})};
+ a.querySelectorAll("[data-md]").forEach(b=>b.onclick=async()=>{const f=M.manifests[b.dataset.md];f.st="Dispatched";await put("manifests",f.id,f);for(const i of f.ids)await setStatus(i,3,f.id+" · "+f.v)});
+ a.querySelectorAll("[data-ma]").forEach(b=>b.onclick=async()=>{const f=M.manifests[b.dataset.ma];f.st="Arrived";await put("manifests",f.id,f);for(const i of f.ids)await setStatus(i,4,f.id+" arrived · "+f.to)});
+ if($("ugo"))$("ugo").onclick=async()=>{const n=$("un").value.trim(),e=$("ue").value.trim().toLowerCase(),p=$("up").value;if(!n||!e||p.length<8){msg="Enter a name, email and a password of at least 8 characters.";adm();return}
+  msg="";await put("staff",sid(e),{email:e,name:n,role:$("ur").value,h:await hash(e,p)})};
+ a.querySelectorAll("[data-r]").forEach(s=>s.onchange=()=>{const u=M.staff[s.dataset.r];u.role=s.value;put("staff",s.dataset.r,u)});
+ a.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>del("staff",b.dataset.x));
+ if($("lf"))$("lf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,400/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);put("settings","logo",{data:c.toDataURL("image/png")})};im.src=r.result};r.readAsDataURL(f)};
+ if($("lr"))$("lr").onclick=()=>put("settings","logo",{data:""})}
+function route(){const a=location.hash=="#admin";$("adm").hidden=!a;$("pub").hidden=a;if(a)adm();window.scrollTo(0,0)}
+try{SES=JSON.parse(sessionStorage.getItem("gsg_s")||"null")}catch(e){}
+addEventListener("hashchange",route);setLogo();route();
+</script></body></html>

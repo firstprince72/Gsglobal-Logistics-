@@ -1,0 +1,6 @@
+{
+  "name": "Gsglobal Logistics",
+  "description": "Nationwide courier, waybill booking, shipment tracking, and dispatch operations across all 774 LGAs in Nigeria.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

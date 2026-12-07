@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "TrackingEvent": {
+      "title": "TrackingEvent",
+      "description": "A single milestone event in a shipment timeline.",
+      "type": "object",
+      "properties": {
+        "s": {
+          "type": "string",
+          "description": "Status label from FLOW",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "t": {
+          "type": "string",
+          "description": "Formatted timestamp string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "l": {
+          "type": "string",
+          "description": "Location or operator note",
+          "maxLength": 160
+        }
+      },
+      "required": ["s", "t", "l"]
+    },
+    "Shipment": {
+      "title": "Shipment",
+      "description": "Full courier waybill record containing sender/receiver contact details, route, fee, status, timeline, and optional proof of delivery.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique Code-39 waybill number",
+          "pattern": "^E[0-9]{11}$",
+          "minLength": 12,
+          "maxLength": 12
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sphone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "receiver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rphone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "os": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "ol": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "ds": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "dl": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "addr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "item": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "kg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "svc": {
+          "type": "string",
+          "enum": ["Standard", "Express"]
+        },
+        "fee": {
+          "type": "number"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "src": {
+          "type": "string",
+          "enum": ["online", "staff"]
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ev": {
+          "type": "array"
+        },
+        "pod": {
+          "type": "string",
+          "maxLength": 600000
+        },
+        "rby": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "podn": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "podt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "sender", "sphone", "receiver", "rphone", "os", "ol", "ds", "dl", "addr", "item", "kg", "svc", "fee", "status", "src", "created", "createdAt", "updatedAt", "ev"]
+    },
+    "TrackingSummary": {
+      "title": "TrackingSummary",
+      "description": "Publicly queryable tracking projection without phone numbers or street addresses.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{11}$",
+          "minLength": 12,
+          "maxLength": 12
+        },
+        "receiver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "os": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "ol": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "ds": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "dl": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "svc": {
+          "type": "string",
+          "enum": ["Standard", "Express"]
+        },
+        "status": {
+          "type": "integer"
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ev": {
+          "type": "array"
+        },
+        "pod": {
+          "type": "string",
+          "maxLength": 600000
+        },
+        "rby": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "podn": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "podt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "receiver", "os", "ol", "ds", "dl", "svc", "status", "created", "createdAt", "updatedAt", "ev"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized staff, ship manager, or admin account mapped by normalized email ID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "manager", "admin"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "name", "role", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Manifest": {
+      "title": "Manifest",
+      "description": "Inter-state dispatch manifest bundling shipments onto a vehicle and driver.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TRIP-[A-Z0-9]+$",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "v": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "d": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "to": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "ids": {
+          "type": "array"
+        },
+        "st": {
+          "type": "string",
+          "enum": ["Open", "Dispatched", "Arrived"]
+        },
+        "t": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "v", "d", "to", "ids", "st", "t", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Global application branding settings such as custom company logo.",
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "maxLength": 600000
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["data", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/shipments/{shipmentId}": {
+      "schema": { "$ref": "#/entities/Shipment" },
+      "description": "Full shipment waybill documents with sender/receiver PII; readable and mutable only by verified staff, creatable by public booking with strict validation."
+    },
+    "/tracking/{shipmentId}": {
+      "schema": { "$ref": "#/entities/TrackingSummary" },
+      "description": "Publicly retrievable (get-only) tracking summary without sender/receiver phone numbers or street address."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff RBAC directory keyed by normalized email identifier."
+    },
+    "/manifests/{manifestId}": {
+      "schema": { "$ref": "#/entities/Manifest" },
+      "description": "Inter-state dispatch manifests managed by ship managers and admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Company branding settings (logo) readable publicly and writable by admins."
+    }
+  }
+}

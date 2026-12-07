@@ -1,0 +1,355 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 3. Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidWaybillId(id) {
+      return id is string && id.size() == 12 && id.matches('^E[0-9]{11}$');
+    }
+
+    function isValidManifestId(id) {
+      return id is string && id.size() >= 6 && id.size() <= 40 && id.matches('^TRIP-[A-Z0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedSignedIn() {
+      return isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;
+    }
+
+    function emailKey(email) {
+      return email.lower().replace('[^a-z0-9]', '_');
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedSignedIn() && (
+        request.auth.token.email.lower() == 'info.gjoseph@gmail.com' ||
+        request.auth.token.email.lower() == 'firstprince72@gmail.com'
+      );
+    }
+
+    function staffDocExists() {
+      return isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/staff/$(emailKey(request.auth.token.email)));
+    }
+
+    function staffDoc() {
+      return get(/databases/$(database)/documents/staff/$(emailKey(request.auth.token.email))).data;
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (
+        staffDocExists() &&
+        staffDoc().active == true &&
+        staffDoc().role == 'admin'
+      );
+    }
+
+    function isManagerOrAdmin() {
+      return isBootstrapAdmin() || (
+        staffDocExists() &&
+        staffDoc().active == true &&
+        staffDoc().role in ['manager', 'admin']
+      );
+    }
+
+    function isStaff() {
+      return isBootstrapAdmin() || (
+        staffDocExists() &&
+        staffDoc().active == true &&
+        staffDoc().role in ['staff', 'manager', 'admin']
+      );
+    }
+
+    // Validation Blueprints
+    function isValidEvents(ev) {
+      return ev is list &&
+        ev.size() >= 1 &&
+        ev.size() <= 30 &&
+        ev[0] is map &&
+        ev[0].keys().hasAll(['s', 't', 'l']) &&
+        ev[0].keys().hasOnly(['s', 't', 'l']) &&
+        ev[0].s is string && ev[0].s.size() >= 1 && ev[0].s.size() <= 64 &&
+        ev[0].t is string && ev[0].t.size() >= 1 && ev[0].t.size() <= 64 &&
+        ev[0].l is string && ev[0].l.size() <= 160;
+    }
+
+    function isValidShipmentData(data, shipmentId) {
+      return data.keys().hasAll([
+          'id', 'sender', 'sphone', 'receiver', 'rphone',
+          'os', 'ol', 'ds', 'dl', 'addr', 'item', 'kg',
+          'svc', 'fee', 'status', 'src', 'created', 'createdAt', 'updatedAt', 'ev'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'sender', 'sphone', 'receiver', 'rphone',
+          'os', 'ol', 'ds', 'dl', 'addr', 'item', 'kg',
+          'svc', 'fee', 'status', 'src', 'created', 'createdAt', 'updatedAt', 'ev',
+          'pod', 'rby', 'podn', 'podt'
+        ]) &&
+        data.id == shipmentId &&
+        data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 120 &&
+        data.sphone is string && data.sphone.size() >= 4 && data.sphone.size() <= 32 &&
+        data.receiver is string && data.receiver.size() >= 1 && data.receiver.size() <= 120 &&
+        data.rphone is string && data.rphone.size() >= 4 && data.rphone.size() <= 32 &&
+        data.os is string && data.os.size() >= 2 && data.os.size() <= 60 &&
+        data.ol is string && data.ol.size() >= 2 && data.ol.size() <= 80 &&
+        data.ds is string && data.ds.size() >= 2 && data.ds.size() <= 60 &&
+        data.dl is string && data.dl.size() >= 2 && data.dl.size() <= 80 &&
+        data.addr is string && data.addr.size() >= 2 && data.addr.size() <= 240 &&
+        data.item is string && data.item.size() <= 160 &&
+        data.kg is string && data.kg.size() >= 1 && data.kg.size() <= 16 &&
+        data.svc in ['Standard', 'Express'] &&
+        data.fee is number && data.fee >= 0 && data.fee <= 100000000 &&
+        data.status is int && data.status >= 0 && data.status <= 6 &&
+        data.src in ['online', 'staff'] &&
+        data.created is string && data.created.size() >= 1 && data.created.size() <= 64 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidEvents(data.ev) &&
+        (!('pod' in data) || (data.pod is string && data.pod.size() <= 600000)) &&
+        (!('rby' in data) || (data.rby is string && data.rby.size() <= 120)) &&
+        (!('podn' in data) || (data.podn is string && data.podn.size() <= 400)) &&
+        (!('podt' in data) || (data.podt is string && data.podt.size() <= 64));
+    }
+
+    function isValidTrackingData(data, shipmentId) {
+      return data.keys().hasAll([
+          'id', 'receiver', 'os', 'ol', 'ds', 'dl',
+          'svc', 'status', 'created', 'createdAt', 'updatedAt', 'ev'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'receiver', 'os', 'ol', 'ds', 'dl',
+          'svc', 'status', 'created', 'createdAt', 'updatedAt', 'ev',
+          'pod', 'rby', 'podn', 'podt'
+        ]) &&
+        data.id == shipmentId &&
+        data.receiver is string && data.receiver.size() >= 1 && data.receiver.size() <= 120 &&
+        data.os is string && data.os.size() >= 2 && data.os.size() <= 60 &&
+        data.ol is string && data.ol.size() >= 2 && data.ol.size() <= 80 &&
+        data.ds is string && data.ds.size() >= 2 && data.ds.size() <= 60 &&
+        data.dl is string && data.dl.size() >= 2 && data.dl.size() <= 80 &&
+        data.svc in ['Standard', 'Express'] &&
+        data.status is int && data.status >= 0 && data.status <= 6 &&
+        data.created is string && data.created.size() >= 1 && data.created.size() <= 64 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidEvents(data.ev) &&
+        (!('pod' in data) || (data.pod is string && data.pod.size() <= 600000)) &&
+        (!('rby' in data) || (data.rby is string && data.rby.size() <= 120)) &&
+        (!('podn' in data) || (data.podn is string && data.podn.size() <= 400)) &&
+        (!('podt' in data) || (data.podt is string && data.podt.size() <= 64));
+    }
+
+    function isValidStaffData(data) {
+      return data.keys().hasAll(['email', 'name', 'role', 'active', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['email', 'name', 'role', 'active', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role in ['staff', 'manager', 'admin'] &&
+        data.active is bool &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidManifestData(data, manifestId) {
+      return data.keys().hasAll(['id', 'v', 'd', 'to', 'ids', 'st', 't', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'v', 'd', 'to', 'ids', 'st', 't', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.id == manifestId &&
+        data.v is string && data.v.size() >= 1 && data.v.size() <= 64 &&
+        data.d is string && data.d.size() >= 1 && data.d.size() <= 120 &&
+        data.to is string && data.to.size() >= 2 && data.to.size() <= 60 &&
+        data.ids is list && data.ids.size() >= 1 && data.ids.size() <= 200 && data.ids[0] is string &&
+        data.st in ['Open', 'Dispatched', 'Arrived'] &&
+        data.t is string && data.t.size() >= 1 && data.t.size() <= 64 &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSettingData(data) {
+      return data.keys().hasAll(['data', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['data', 'updatedBy', 'updatedAt']) &&
+        data.data is string && data.data.size() <= 600000 &&
+        data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp;
+    }
+
+    // Collection: /shipments/{shipmentId} (PII-protected full waybills)
+    match /shipments/{shipmentId} {
+      allow get, list: if isStaff();
+
+      allow create: if isValidWaybillId(shipmentId) &&
+        isValidShipmentData(incoming(), shipmentId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().status == 0 &&
+        incoming().ev.size() == 1 &&
+        !('pod' in incoming()) &&
+        !('rby' in incoming()) &&
+        !('podn' in incoming()) &&
+        !('podt' in incoming()) &&
+        existsAfter(/databases/$(database)/documents/tracking/$(shipmentId)) &&
+        (
+          (incoming().src == 'online') ||
+          (incoming().src == 'staff' && isStaff())
+        );
+
+      allow update: if isValidWaybillId(shipmentId) &&
+        isStaff() &&
+        isValidShipmentData(incoming(), shipmentId) &&
+        incoming().id == existing().id &&
+        incoming().src == existing().src &&
+        incoming().created == existing().created &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            (existing().status < 6 || incoming().status == 6) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ev', 'pod', 'rby', 'podn', 'podt', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidWaybillId(shipmentId) && isAdmin();
+    }
+
+    // Collection: /tracking/{shipmentId} (Public waybill lookup without PII)
+    match /tracking/{shipmentId} {
+      allow get: if isValidWaybillId(shipmentId);
+      allow list: if isStaff();
+
+      allow create: if isValidWaybillId(shipmentId) &&
+        isValidTrackingData(incoming(), shipmentId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().status == 0 &&
+        incoming().ev.size() == 1 &&
+        !('pod' in incoming()) &&
+        !('rby' in incoming()) &&
+        !('podn' in incoming()) &&
+        !('podt' in incoming()) &&
+        existsAfter(/databases/$(database)/documents/shipments/$(shipmentId));
+
+      allow update: if isValidWaybillId(shipmentId) &&
+        isStaff() &&
+        isValidTrackingData(incoming(), shipmentId) &&
+        incoming().id == existing().id &&
+        incoming().created == existing().created &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            (existing().status < 6 || incoming().status == 6) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ev', 'pod', 'rby', 'podn', 'podt', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidWaybillId(shipmentId) && isAdmin();
+    }
+
+    // Collection: /staff/{staffId}
+    match /staff/{staffId} {
+      allow get: if isValidId(staffId) && (
+        isAdmin() ||
+        (isVerifiedSignedIn() && staffId == emailKey(request.auth.token.email))
+      );
+      allow list: if isAdmin();
+
+      allow create: if isValidId(staffId) &&
+        isAdmin() &&
+        isValidStaffData(incoming()) &&
+        staffId == emailKey(incoming().email) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(staffId) &&
+        isAdmin() &&
+        isValidStaffData(incoming()) &&
+        incoming().email == existing().email &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'active', 'updatedAt']);
+
+      allow delete: if isValidId(staffId) && isAdmin();
+    }
+
+    // Collection: /manifests/{manifestId}
+    match /manifests/{manifestId} {
+      allow get: if isValidManifestId(manifestId) && isManagerOrAdmin();
+      allow list: if isManagerOrAdmin();
+
+      allow create: if isValidManifestId(manifestId) &&
+        isManagerOrAdmin() &&
+        isValidManifestData(incoming(), manifestId) &&
+        incoming().st == 'Open' &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidManifestId(manifestId) &&
+        isManagerOrAdmin() &&
+        isValidManifestData(incoming(), manifestId) &&
+        incoming().id == existing().id &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['st', 'updatedAt']) &&
+            (
+              (existing().st == 'Open' && incoming().st == 'Dispatched') ||
+              (existing().st == 'Dispatched' && incoming().st == 'Arrived')
+            )
+          )
+        );
+
+      allow delete: if isValidManifestId(manifestId) && isAdmin();
+    }
+
+    // Collection: /settings/{settingId}
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'logo';
+      allow list: if isAdmin();
+
+      allow create: if isValidId(settingId) &&
+        settingId == 'logo' &&
+        isAdmin() &&
+        isValidSettingData(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(settingId) &&
+        settingId == 'logo' &&
+        isAdmin() &&
+        isValidSettingData(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['data', 'updatedBy', 'updatedAt']);
+
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+  }
+}
